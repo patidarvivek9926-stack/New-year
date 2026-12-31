@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Here's to 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #040712;
+      --bg-mid: #0a1024;
+      --bg-bottom: #141a33;
+      --gold: #f4d08a;
+      --gold-soft: rgba(244, 208, 138, 0.25);
+      --gold-glow: rgba(244, 208, 138, 0.45);
+      --cream: #faf4e8;
+      --muted: rgba(250, 244, 232, 0.68);
+      --glass: rgba(15, 22, 46, 0.52);
+      --glass-border: rgba(244, 208, 138, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Fullscreen Interactive Sky Canvas */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Subtle radial ambient glow at bottom horizon */
+    .horizon-glow {
+      position: fixed;
+      bottom: -15vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vw;
+      height: 45vh;
+      background: radial-gradient(ellipse at center, rgba(244, 189, 108, 0.14) 0%, rgba(244, 189, 108, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Entry Curtain */
+    #entryOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #0e1630 0%, #040712 85%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #entryOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .entry-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.6rem, 12vw, 6.2rem);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-shadow: 0 0 36px rgba(244, 208, 138, 0.35);
+      margin-bottom: 10px;
+      animation: softFloat 4s ease-in-out infinite;
+    }
+
+    .entry-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 36px;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    .entry-btn {
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 208, 138, 0.45);
+      background: rgba(244, 208, 138, 0.09);
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 24px rgba(244, 208, 138, 0.15);
+    }
+
+    #entryOverlay:hover .entry-btn {
+      background: rgba(244, 208, 138, 0.16);
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(244, 208, 138, 0.28);
+    }
+
+    /* Music Equalizer Toggle Pill */
+    .music-pill {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--cream);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .music-pill:hover {
+      border-color: rgba(244, 208, 138, 0.5);
+      background: rgba(20, 29, 58, 0.7);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold);
+      transition: height 0.2s ease;
+    }
+
+    .music-pill.playing .eq-bar:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite alternate; }
+    .music-pill.playing .eq-bar:nth-child(2) { animation: eqBounce 0.65s ease-in-out 0.15s infinite alternate; }
+    .music-pill.playing .eq-bar:nth-child(3) { animation: eqBounce 1.05s ease-in-out 0.3s infinite alternate; }
+    .music-pill.playing .eq-bar:nth-child(4) { animation: eqBounce 0.75s ease-in-out 0.1s infinite alternate; }
+
+    /* Main Content Container */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 84px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 100dvh;
+      pointer-events: none;
+    }
+
+    main > * {
+      pointer-events: auto;
+    }
+
+    header {
+      margin-bottom: 36px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 9vw, 4.7rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.5);
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-size: clamp(0.92rem, 2.5vw, 1.04rem);
+      color: var(--muted);
+      max-width: 470px;
+      margin: 0 auto;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* Progress Indicator */
+    .progress-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(244, 208, 138, 0.08);
+      border: 1px solid rgba(244, 208, 138, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+      letter-spacing: 0.04em;
+    }
+
+    /* Lantern Cards Grid */
+    .lantern-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 560px) {
+      .lantern-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+    }
+
+    .lantern-card {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: left;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      overflow: hidden;
+    }
+
+    .lantern-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244, 208, 138, 0.48);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 22px rgba(244, 208, 138, 0.12);
+    }
+
+    .lantern-card.opened {
+      background: rgba(28, 34, 62, 0.58);
+      border-color: rgba(244, 208, 138, 0.5);
+      box-shadow: 0 0 28px rgba(244, 208, 138, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .lantern-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(244, 208, 138, 0.1);
+      border: 1px solid rgba(244, 208, 138, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: all 0.3s ease;
+    }
+
+    .lantern-card.opened .lantern-icon {
+      background: rgba(244, 208, 138, 0.22);
+      box-shadow: 0 0 16px rgba(244, 208, 138, 0.35);
+    }
+
+    .card-status {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .card-preview {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    /* Final Unlocked Note Card */
+    .final-note-card {
+      width: 100%;
+      background: linear-gradient(145deg, rgba(35, 39, 68, 0.75), rgba(18, 22, 44, 0.82));
+      border: 1px solid rgba(244, 208, 138, 0.48);
+      border-radius: 24px;
+      padding: 30px 26px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.4), 0 0 36px rgba(244, 208, 138, 0.14);
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .final-note-card.visible {
+      display: block;
+    }
+
+    .final-note-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .final-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .final-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      color: var(--cream);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .final-body {
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: rgba(250, 244, 232, 0.88);
+      max-width: 560px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Release a 2027 Lantern Section */
+    .wish-section {
+      width: 100%;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 26px;
+    }
+
+    .wish-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .wish-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .wish-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 208, 138, 0.24);
+      background: rgba(5, 9, 22, 0.55);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .wish-input::placeholder {
+      color: rgba(250, 244, 232, 0.4);
+    }
+
+    .wish-input:focus {
+      border-color: rgba(244, 208, 138, 0.65);
+    }
+
+    .wish-btn {
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 208, 138, 0.5);
+      background: linear-gradient(135deg, rgba(244, 208, 138, 0.24), rgba(226, 170, 88, 0.14));
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .wish-btn:hover {
+      background: linear-gradient(135deg, rgba(244, 208, 138, 0.34), rgba(226, 170, 88, 0.24));
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(244, 208, 138, 0.2);
+    }
+
+    .wish-feedback {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      min-height: 18px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .wish-feedback.show {
+      opacity: 1;
+    }
+
+    .sky-hint {
+      font-size: 0.78rem;
+      color: rgba(250, 244, 232, 0.48);
+      letter-spacing: 0.05em;
+      margin-top: auto;
+      padding-top: 8px;
+      pointer-events: none;
+    }
+
+    /* Note Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 6, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(160deg, rgba(20, 28, 56, 0.96), rgba(10, 15, 32, 0.98));
+      border: 1px solid rgba(244, 208, 138, 0.38);
+      border-radius: 24px;
+      padding: 32px 26px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 36px rgba(244, 208, 138, 0.14);
+      transform: scale(0.94) translateY(10px);
+      transition: transform 0.35s ease;
+    }
+
+    .modal-backdrop.open .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-emoji {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .modal-text {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: rgba(250, 244, 232, 0.9);
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .modal-close {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 208, 138, 0.4);
+      background: rgba(244, 208, 138, 0.1);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(244, 208, 138, 0.2);
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Sky Canvas -->
+  <canvas id="skyCanvas"></canvas>
+  <div class="horizon-glow"></div>
+
+  <!-- Entry Curtain (unlocks smooth background audio) -->
+  <div id="entryOverlay">
+    <div class="entry-year">2027</div>
+    <p class="entry-sub">A quiet little corner of the night sky, kept aside just before the new year begins.</p>
+    <div class="entry-btn">Tap to step into 2027</div>
+  </div>
+
+  <!-- Music Toggle Pill -->
+  <button id="musicToggle" class="music-pill" aria-label="Toggle Music">
+    <div class="eq-bars">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <span id="musicLabel">Music</span>
+  </button>
+
+  <!-- Main UI -->
+  <main>
+    <header>
+      <span class="eyebrow">A New Chapter Begins</span>
+      <h1>Here's to <span>2027</span></h1>
+      <p class="subtitle">
+        No big speeches—just a calm night sky, a few glowing lanterns, and a quiet wish that this year is genuinely kind to you.
+      </p>
+    </header>
+
+    <div id="progressTag" class="progress-tag">✨ 0 of 4 lanterns opened</div>
+
+    <section id="lanternGrid" class="lantern-grid"></section>
+
+    <section id="finalNoteCard" class="final-note-card">
+      <div class="final-label">Unlocked • 2027 Note</div>
+      <h2 id="finalHeading" class="final-heading"></h2>
+      <p id="finalBody" class="final-body"></p>
+    </section>
+
+    <section class="wish-section">
+      <h3 class="wish-title">Release a 2027 Lantern</h3>
+      <p class="wish-sub">Type one quiet wish or intention for this year and watch it float into the sky.</p>
+      <form id="wishForm" class="wish-form">
+        <input id="wishInput" class="wish-input" type="text" maxlength="60" placeholder="e.g., More peace, late-night drives, good days..." autocomplete="off" />
+        <button type="submit" class="wish-btn">Release 🏮</button>
+      </form>
+      <div id="wishFeedback" class="wish-feedback">Your lantern is drifting into 2027 ✨</div>
+    </section>
+
+    <div class="sky-hint">Tap anywhere on the night sky for fireworks ✨</div>
+  </main>
+
+  <!-- Modal for Reading Lantern Notes -->
+  <div id="noteModal" class="modal-backdrop">
+    <div class="modal-content">
+      <span id="modalEmoji" class="modal-emoji">🏮</span>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalText" class="modal-text"></p>
+      <button id="modalClose" class="modal-close">Keep it glowing</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CUSTOMIZE HERE BEFORE PUSHING TO GITHUB
+    // =========================================================================
+    const FRIEND_NAME = "you"; // <-- Yahan uska naam daal dena (e.g., "Aarohi")
+    const CUSTOM_MUSIC_URL = ""; // <-- Optional: Agar repo mein apna .mp3 rakho to uska path daal do (e.g., "./music.mp3"). Khali chhodoge to built-in soothing ambient music chalega.
+
+    const LANTERN_NOTES = [
+      {
+        id: 1,
+        icon: "🏮",
+        title: "Quietly Grateful",
+        preview: "A small thought from 2026...",
+        text: "Some people don't even have to try, and somehow they still make ordinary days feel a lot lighter. Looking back at 2026, I'm genuinely glad you were part of it."
+      },
+      {
+        id: 2,
+        icon: "✨",
+        title: "The Easy Moments",
+        preview: "For the unforced conversations...",
+        text: "Here's to the random conversations that go on way past midnight, the effortless laughs, and the rare kind of comfort where nobody has to pretend."
+      },
+      {
+        id: 3,
+        icon: "🌙",
+        title: "Less Noise, More Peace",
+        preview: "A wish for your days ahead...",
+        text: "May 2027 be gentler to you—fewer overthinking nights, more quiet wins, and everything you've been hoping for without saying out loud."
+      },
+      {
+        id: 4,
+        icon: "🕯️",
+        title: "Some Constants",
+        preview: "As the calendar turns...",
+        text: "New year, new routines, new chapters—things change fast. Still, I hope a few favorite constants stay right where they are."
+      }
+    ];
+
+    function getFinalNoteHeading() {
+      return FRIEND_NAME.toLowerCase() === "you"
+        ? "Happy New Year, 2027 ✨"
+        : `Happy New Year, ${FRIEND_NAME} ✨`;
+    }
+
+    function getFinalNoteBody() {
+      return "You don't have to have everything figured out right away. Take your time, enjoy the small days, and keep being exactly who you are—it's honestly more than enough. Always quietly rooting for you in 2027.";
+    }
+    // =========================================================================
+
+
+    // --- 1. AUDIO ENGINE (Built-in Soothing Ambient Synth + Optional MP3) ---
+    let audioCtx = null;
+    let masterGain = null;
+    let isMusicPlaying = false;
+    let synthInterval = null;
+    let chimeInterval = null;
+    let customAudioEl = null;
+    let chordIndex = 0;
+
+    // Warm dreamy chord progression (Cmaj9 -> Am9 -> Fmaj9 -> G6)
+    const CHORDS = [
+      [130.81, 196.00, 246.94, 293.66, 329.63],
+      [110.00, 164.81, 220.00, 246.94, 329.63],
+      [87.31, 130.81, 174.61, 220.00, 261.63],
+      [98.00, 146.83, 196.00, 246.94, 329.63]
+    ];
+    // Soft C-major pentatonic chimes
+    const CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+    const musicToggleBt
