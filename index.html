@@ -17,8 +17,8 @@
       --gold-dim: rgba(245, 210, 140, 0.28);
       --cream: #faf4e8;
       --muted: rgba(250, 244, 232, 0.72);
-      --card-bg: rgba(14, 21, 44, 0.82);
-      --card-open: rgba(26, 33, 62, 0.88);
+      --card-bg: rgba(14, 21, 44, 0.84);
+      --card-open: rgba(26, 33, 62, 0.9);
     }
 
     * {
@@ -46,7 +46,6 @@
       touch-action: manipulation;
     }
 
-    /* Fullscreen Lightweight Sky Canvas */
     #skyCanvas {
       position: fixed;
       top: 0;
@@ -70,11 +69,14 @@
       z-index: 0;
     }
 
-    /* Mobile-First Entry Screen */
+    /* Entry Screen */
     #entryOverlay {
       position: fixed;
-      inset: 0;
-      z-index: 100;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
       background: radial-gradient(circle at center, #111b3a 0%, #040714 82%);
       display: flex;
       flex-direction: column;
@@ -82,14 +84,8 @@
       justify-content: center;
       text-align: center;
       padding: 28px 24px;
-      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-      transition: opacity 0.75s ease, visibility 0.75s ease;
-    }
-
-    #entryOverlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      cursor: pointer;
+      transition: opacity 0.6s ease;
     }
 
     .entry-year {
@@ -113,11 +109,11 @@
     }
 
     .entry-btn {
-      min-height: 50px;
+      min-height: 52px;
       padding: 14px 32px;
       border-radius: 999px;
-      border: 1px solid rgba(245, 210, 140, 0.55);
-      background: rgba(245, 210, 140, 0.14);
+      border: 1px solid rgba(245, 210, 140, 0.6);
+      background: rgba(245, 210, 140, 0.16);
       color: var(--gold);
       font-family: inherit;
       font-size: 0.92rem;
@@ -125,16 +121,17 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(245, 210, 140, 0.18);
-      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 0 24px rgba(245, 210, 140, 0.2);
+      position: relative;
+      z-index: 1000;
     }
 
     .entry-btn:active {
-      transform: scale(0.96);
-      background: rgba(245, 210, 140, 0.24);
+      transform: scale(0.95);
+      background: rgba(245, 210, 140, 0.28);
     }
 
-    /* Top Bar Music Toggle */
+    /* Music Toggle Pill */
     .music-pill {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
@@ -146,17 +143,13 @@
       min-height: 38px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(14, 21, 44, 0.88);
+      background: rgba(14, 21, 44, 0.9);
       border: 1px solid var(--gold-dim);
       color: var(--cream);
       font-family: inherit;
       font-size: 0.78rem;
       letter-spacing: 0.04em;
       cursor: pointer;
-    }
-
-    .music-pill:active {
-      transform: scale(0.95);
     }
 
     .eq-bars {
@@ -178,7 +171,7 @@
     .music-pill.playing .eq-bar:nth-child(3) { animation: eqBounce 1.0s ease-in-out 0.25s infinite alternate; }
     .music-pill.playing .eq-bar:nth-child(4) { animation: eqBounce 0.7s ease-in-out 0.1s infinite alternate; }
 
-    /* Main Mobile Container */
+    /* Main Content */
     main {
       position: relative;
       z-index: 5;
@@ -228,7 +221,6 @@
       padding: 0 6px;
     }
 
-    /* Progress Pill */
     .progress-tag {
       display: inline-flex;
       align-items: center;
@@ -243,7 +235,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* Mobile Single-Column Lantern Cards */
     .lantern-grid {
       width: 100%;
       display: flex;
@@ -257,7 +248,7 @@
       background: var(--card-bg);
       border: 1px solid rgba(245, 210, 140, 0.22);
       border-radius: 18px;
-      padding: 18px 18px;
+      padding: 18px;
       text-align: left;
       cursor: pointer;
       transition: transform 0.18s ease, border-color 0.25s ease, background 0.25s ease;
@@ -343,14 +334,8 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .final-note-card.visible {
-      display: block;
-    }
-
-    .final-note-card.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .final-note-card.visible { display: block; }
+    .final-note-card.show { opacity: 1; transform: translateY(0); }
 
     .final-label {
       font-size: 0.7rem;
@@ -414,19 +399,12 @@
       background: rgba(5, 9, 22, 0.72);
       color: var(--cream);
       font-family: inherit;
-      font-size: 16px; /* 16px prevents iOS auto-zoom */
+      font-size: 16px;
       outline: none;
-      -webkit-user-select: text;
-      user-select: text;
     }
 
-    .wish-input::placeholder {
-      color: rgba(250, 244, 232, 0.42);
-    }
-
-    .wish-input:focus {
-      border-color: rgba(245, 210, 140, 0.7);
-    }
+    .wish-input::placeholder { color: rgba(250, 244, 232, 0.42); }
+    .wish-input:focus { border-color: rgba(245, 210, 140, 0.7); }
 
     .wish-btn {
       width: 100%;
@@ -443,9 +421,7 @@
       cursor: pointer;
     }
 
-    .wish-btn:active {
-      transform: scale(0.98);
-    }
+    .wish-btn:active { transform: scale(0.98); }
 
     .wish-feedback {
       margin-top: 10px;
@@ -456,11 +432,8 @@
       transition: opacity 0.35s ease;
     }
 
-    .wish-feedback.show {
-      opacity: 1;
-    }
+    .wish-feedback.show { opacity: 1; }
 
-    /* Quick Firework Action + Hint */
     .sky-btn {
       margin-top: 4px;
       padding: 10px 18px;
@@ -473,28 +446,23 @@
       cursor: pointer;
     }
 
-    .sky-btn:active {
-      transform: scale(0.95);
-    }
-
     /* Note Modal */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(3, 6, 16, 0.82);
-      display: flex;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 600;
+      background: rgba(3, 6, 16, 0.84);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
     .modal-backdrop.open {
-      opacity: 1;
-      visibility: visible;
+      display: flex;
     }
 
     .modal-content {
@@ -508,19 +476,9 @@
       padding: 28px 22px 24px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      transform: translateY(14px) scale(0.96);
-      transition: transform 0.28s ease;
     }
 
-    .modal-backdrop.open .modal-content {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-emoji {
-      font-size: 2rem;
-      margin-bottom: 10px;
-      display: block;
-    }
+    .modal-emoji { font-size: 2rem; margin-bottom: 10px; display: block; }
 
     .modal-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -566,15 +524,15 @@
   <canvas id="skyCanvas"></canvas>
   <div class="horizon-glow"></div>
 
-  <!-- Entry Screen -->
-  <div id="entryOverlay">
+  <!-- Entry Screen with Direct Bulletproof Click/Touch Handler -->
+  <div id="entryOverlay" onclick="enter2027()">
     <div class="entry-year">2027</div>
     <p class="entry-sub">A quiet little corner of the night sky, kept aside just before the new year begins.</p>
-    <button id="entryBtn" type="button" class="entry-btn">Tap to step into 2027</button>
+    <button id="entryBtn" type="button" class="entry-btn" onclick="event.stopPropagation(); enter2027();">Tap to step into 2027</button>
   </div>
 
   <!-- Music Toggle -->
-  <button id="musicToggle" type="button" class="music-pill" aria-label="Toggle Music">
+  <button id="musicToggle" type="button" class="music-pill" onclick="toggleMusic()" aria-label="Toggle Music">
     <div class="eq-bars">
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
@@ -629,12 +587,12 @@
 
   <script>
     // =========================================================================
-    // CUSTOMIZE HERE BEFORE PUSHING TO GITHUB
+    // CUSTOMIZE HERE (Double quotes "" mat hatana!)
     // =========================================================================
-    const FRIEND_NAME = "you";   // <-- Yahan uska naam daal dena (e.g., "Aarohi")
-    const CUSTOM_MUSIC_URL = ""; // <-- Optional: Repo mein mp3 ho to "./music.mp3" daal do, warna built-in soothing music chalega
+    var FRIEND_NAME = "you";     // Example: "Aarohi" (quotes ke andar hi likhna)
+    var CUSTOM_MUSIC_URL = "";   // Optional: "./music.mp3" warna built-in soothing music chalega
 
-    const LANTERN_NOTES = [
+    var LANTERN_NOTES = [
       {
         id: 1,
         icon: "🏮",
@@ -666,9 +624,11 @@
     ];
 
     function getFinalNoteHeading() {
-      return FRIEND_NAME.trim().toLowerCase() === "you" || FRIEND_NAME.trim() === ""
-        ? "Happy New Year, 2027 ✨"
-        : "Happy New Year, " + FRIEND_NAME + " ✨";
+      var clean = (FRIEND_NAME || "").trim();
+      if (!clean || clean.toLowerCase() === "you") {
+        return "Happy New Year, 2027 ✨";
+      }
+      return "Happy New Year, " + clean + " ✨";
     }
 
     function getFinalNoteBody() {
@@ -677,48 +637,593 @@
     // =========================================================================
 
 
-    // --- 1. MOBILE-SAFE SOOTHING AUDIO ENGINE ---
-    let audioCtx = null;
-    let masterGain = null;
-    let isMusicPlaying = false;
-    let synthInterval = null;
-    let chimeInterval = null;
-    let customAudioEl = null;
-    let chordIndex = 0;
+    // --- 0. INSTANT ENTRY HANDLER (Defined First So It NEVER Fails) ---
+    var hasEntered = false;
 
-    const CHORDS = [
+    function enter2027() {
+      if (hasEntered) return;
+      hasEntered = true;
+
+      var overlay = document.getElementById("entryOverlay");
+      if (overlay) {
+        overlay.style.opacity = "0";
+        overlay.style.pointerEvents = "none";
+        setTimeout(function () {
+          overlay.style.display = "none";
+        }, 620);
+      }
+
+      try { startMusic(); } catch (e) {}
+
+      setTimeout(function () {
+        try { launchFirework(window.innerWidth * 0.3, window.innerHeight * 0.25); } catch (e) {}
+      }, 220);
+      setTimeout(function () {
+        try { launchFirework(window.innerWidth * 0.72, window.innerHeight * 0.22); } catch (e) {}
+      }, 550);
+    }
+
+    // Extra mobile touch support on the button itself
+    (function () {
+      var btn = document.getElementById("entryBtn");
+      if (btn) {
+        btn.addEventListener("touchend", function (e) {
+          e.preventDefault();
+          enter2027();
+        }, { passive: false });
+      }
+    })();
+
+
+    // --- 1. SOOTHING AUDIO ENGINE ---
+    var audioCtx = null;
+    var masterGain = null;
+    var isMusicPlaying = false;
+    var synthInterval = null;
+    var chimeInterval = null;
+    var customAudioEl = null;
+    var chordIndex = 0;
+
+    var CHORDS = [
       [130.81, 196.00, 246.94, 293.66, 329.63],
       [110.00, 164.81, 220.00, 246.94, 329.63],
       [87.31, 130.81, 174.61, 220.00, 261.63],
       [98.00, 146.83, 196.00, 246.94, 329.63]
     ];
-    const CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.00];
-
-    const musicToggleBtn = document.getElementById("musicToggle");
-    const musicLabel = document.getElementById("musicLabel");
+    var CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.00];
 
     function setPlayingState(playing) {
       isMusicPlaying = playing;
-      musicToggleBtn.classList.toggle("playing", playing);
-      musicLabel.textContent = playing ? "Playing" : "Muted";
+      var btn = document.getElementById("musicToggle");
+      var lbl = document.getElementById("musicLabel");
+      if (btn) btn.classList.toggle("playing", playing);
+      if (lbl) lbl.textContent = playing ? "Playing" : "Muted";
     }
 
     function startMusic() {
+      if (CUSTOM_MUSIC_URL && CUSTOM_MUSIC_URL.trim() !== "") {
+        if (!customAudioEl) {
+          customAudioEl = new Audio(CUSTOM_MUSIC_URL);
+          customAudioEl.loop = true;
+          customAudioEl.volume = 0.45;
+        }
+        customAudioEl.play().catch(function () {});
+        setPlayingState(true);
+        return;
+      }
+
+      var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function () {});
+      }
+
+      try {
+        var buf = audioCtx.createBuffer(1, 1, 22050);
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+      } catch (e) {}
+
+      setPlayingState(true);
+
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setTargetAtTime(0.35, audioCtx.currentTime, 0.5);
+
+      playAmbientChord();
+
+      if (!synthInterval) synthInterval = setInterval(playAmbientChord, 6000);
+      if (!chimeInterval) chimeInterval = setInterval(playSoftChime, 3400);
+    }
+
+    function toggleMusic() {
       try {
         if (CUSTOM_MUSIC_URL && CUSTOM_MUSIC_URL.trim() !== "") {
           if (!customAudioEl) {
-            customAudioEl = new Audio(CUSTOM_MUSIC_URL);
-            customAudioEl.loop = true;
-            customAudioEl.volume = 0.45;
+            startMusic();
+          } else if (isMusicPlaying) {
+            customAudioEl.pause();
+            setPlayingState(false);
+          } else {
+            customAudioEl.play().catch(function () {});
+            setPlayingState(true);
           }
-          customAudioEl.play().catch(function () {});
-          setPlayingState(true);
           return;
         }
 
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-
         if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-  
+          startMusic();
+        } else if (isMusicPlaying) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+          setPlayingState(false);
+        } else {
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+          setPlayingState(true);
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setTargetAtTime(0.35, audioCtx.currentTime, 0.4);
+          playAmbientChord();
+        }
+      } catch (e) {}
+    }
+
+    function playAmbientChord() {
+      if (!audioCtx || !isMusicPlaying || document.hidden) return;
+      try {
+        var now = audioCtx.currentTime;
+        var notes = CHORDS[chordIndex % CHORDS.length];
+        chordIndex++;
+
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(640, now);
+        filter.connect(masterGain);
+
+        for (var i = 0; i < notes.length; i++) {
+          var osc = audioCtx.createOscillator();
+          var noteGain = audioCtx.createGain();
+          osc.type = i === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(notes[i], now);
+
+          var peak = i === 0 ? 0.14 : 0.055;
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.linearRampToValueAtTime(peak, now + 1.8);
+          noteGain.gain.linearRampToValueAtTime(peak * 0.7, now + 4.8);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 7.2);
+
+          osc.connect(noteGain);
+          noteGain.connect(filter);
+          osc.start(now);
+          osc.stop(now + 7.4);
+        }
+      } catch (e) {}
+    }
+
+    function playSoftChime() {
+      if (!audioCtx || !isMusicPlaying || document.hidden || Math.random() > 0.7) return;
+      try {
+        var now = audioCtx.currentTime;
+        var freq = CHIME_NOTES[Math.floor(Math.random() * CHIME_NOTES.length)];
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.04, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 2.9);
+      } catch (e) {}
+    }
+
+    function playSparklePop() {
+      if (!audioCtx || !isMusicPlaying) return;
+      try {
+        var now = audioCtx.currentTime;
+        var freq = CHIME_NOTES[Math.floor(Math.random() * CHIME_NOTES.length)] * 1.5;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.025, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.7);
+      } catch (e) {}
+    }
+
+
+    // --- 2. LANTERN NOTES & UNLOCK ---
+    var lanternGrid = document.getElementById("lanternGrid");
+    var progressTag = document.getElementById("progressTag");
+    var finalNoteCard = document.getElementById("finalNoteCard");
+    var finalHeading = document.getElementById("finalHeading");
+    var finalBody = document.getElementById("finalBody");
+    var noteModal = document.getElementById("noteModal");
+    var modalEmoji = document.getElementById("modalEmoji");
+    var modalTitle = document.getElementById("modalTitle");
+    var modalText = document.getElementById("modalText");
+    var modalClose = document.getElementById("modalClose");
+
+    var openedMap = {};
+
+    function getOpenedCount() {
+      return Object.keys(openedMap).length;
+    }
+
+    function renderLanterns() {
+      lanternGrid.innerHTML = "";
+      for (var i = 0; i < LANTERN_NOTES.length; i++) {
+        (function (note) {
+          var isOpened = !!openedMap[note.id];
+          var card = document.createElement("div");
+          card.className = "lantern-card" + (isOpened ? " opened" : "");
+          card.innerHTML =
+            '<div class="card-top">' +
+              '<div class="card-left">' +
+                '<div class="lantern-icon">' + note.icon + '</div>' +
+                '<h3 class="card-title">' + note.title + '</h3>' +
+              '</div>' +
+              '<span class="card-status">' + (isOpened ? "Opened" : "Tap") + '</span>' +
+            '</div>' +
+            '<p class="card-preview">' + (isOpened ? note.text.slice(0, 68) + "..." : note.preview) + '</p>';
+
+          card.addEventListener("click", function (e) {
+            e.stopPropagation();
+            openNoteModal(note);
+          });
+          lanternGrid.appendChild(card);
+        })(LANTERN_NOTES[i]);
+      }
+    }
+
+    function openNoteModal(note) {
+      var already = !!openedMap[note.id];
+      openedMap[note.id] = true;
+
+      modalEmoji.textContent = note.icon;
+      modalTitle.textContent = note.title;
+      modalText.textContent = note.text;
+      noteModal.classList.add("open");
+
+      renderLanterns();
+      updateProgress(already);
+    }
+
+    function updateProgress(wasAlreadyOpened) {
+      var count = getOpenedCount();
+      var total = LANTERN_NOTES.length;
+      if (count < total) {
+        progressTag.textContent = "✨ " + count + " of " + total + " lanterns opened";
+      } else {
+        progressTag.textContent = "✨ All " + total + " lanterns glowing";
+        if (!wasAlreadyOpened && !finalNoteCard.classList.contains("visible")) {
+          finalHeading.textContent = getFinalNoteHeading();
+          finalBody.textContent = getFinalNoteBody();
+          finalNoteCard.classList.add("visible");
+          setTimeout(function () {
+            finalNoteCard.classList.add("show");
+          }, 30);
+          setTimeout(function () {
+            launchFirework(window.innerWidth * 0.3, window.innerHeight * 0.24);
+            setTimeout(function () {
+              launchFirework(window.innerWidth * 0.7, window.innerHeight * 0.2);
+            }, 300);
+          }, 350);
+        }
+      }
+    }
+
+    modalClose.addEventListener("click", function (e) {
+      e.stopPropagation();
+      noteModal.classList.remove("open");
+    });
+
+    noteModal.addEventListener("click", function (e) {
+      if (e.target === noteModal) noteModal.classList.remove("open");
+    });
+
+    renderLanterns();
+
+
+    // --- 3. LIGHTWEIGHT MOBILE SKY CANVAS ---
+    var canvas = document.getElementById("skyCanvas");
+    var ctx = canvas ? canvas.getContext("2d") : null;
+    var width = window.innerWidth;
+    var height = window.innerHeight;
+    var lastWidth = 0;
+
+    var stars = [];
+    var fireflies = [];
+    var shootingStars = [];
+    var particles = [];
+    var floatingLanterns = [];
+    var COLORS = ["#f7d794", "#f5cd79", "#ffdfba", "#fff4e0", "#f3a683"];
+
+    function setupCanvas(forceInit) {
+      if (!ctx) return;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (forceInit || Math.abs(width - lastWidth) > 30) {
+        lastWidth = width;
+        initStarsAndFireflies();
+      }
+    }
+
+    function initStarsAndFireflies() {
+      stars = [];
+      var count = Math.min(90, Math.max(50, Math.floor((width * height) / 6800)));
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.9,
+          r: Math.random() * 1.3 + 0.35,
+          baseAlpha: Math.random() * 0.5 + 0.25,
+          speed: Math.random() * 0.02 + 0.006,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      fireflies = [];
+      for (var j = 0; j < 14; j++) {
+        fireflies.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.8 + 1,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.22 - 0.08,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.025 + 0.012
+        });
+      }
+    }
+
+    function spawnShootingStar() {
+      if (document.hidden) return;
+      var startX = Math.random() * width * 0.7 + width * 0.15;
+      var startY = Math.random() * height * 0.28;
+      var angle = Math.PI / 4 + (Math.random() * 0.16 - 0.08);
+      var speed = Math.random() * 5 + 8;
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1
+      });
+    }
+
+    setInterval(function () {
+      if (Math.random() < 0.7) spawnShootingStar();
+    }, 5200);
+
+    function launchFirework(x, y) {
+      if (!ctx) return;
+      if (particles.length > 160) particles.splice(0, 40);
+      var count = 28;
+      var mainColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+      var accent = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+      for (var i = 0; i < count; i++) {
+        var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        var speed = Math.random() * 3.4 + 1.1;
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.016 + 0.013,
+          size: Math.random() * 2 + 1.1,
+          color: i % 3 === 0 ? accent : mainColor
+        });
+      }
+      playSparklePop();
+    }
+
+    function releaseWishLantern(wishText) {
+      floatingLanterns.push({
+        x: width * (0.22 + Math.random() * 0.56),
+        y: height + 24,
+        vy: -(0.75 + Math.random() * 0.4),
+        swayAmp: 0.35 + Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        text: wishText.length > 28 ? wishText.slice(0, 27) + "…" : wishText,
+        alpha: 1
+      });
+    }
+
+    function drawFloatingLantern(l, time) {
+      l.x += Math.sin(time * 0.0016 + l.phase) * l.swayAmp;
+      l.y += l.vy;
+      if (l.y < height * 0.14) l.alpha -= 0.008;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, l.alpha);
+      ctx.translate(l.x, l.y);
+
+      ctx.fillStyle = "rgba(245, 198, 110, 0.18)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#f7cb74";
+      ctx.beginPath();
+      ctx.moveTo(-9, -14);
+      ctx.quadraticCurveTo(0, -18, 9, -14);
+      ctx.quadraticCurveTo(12, 0, 7, 12);
+      ctx.lineTo(-7, 12);
+      ctx.quadraticCurveTo(-12, 0, -9, -14);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#fff8dc";
+      ctx.beginPath();
+      ctx.arc(0, 8, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (l.text) {
+        ctx.font = "400 11px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillStyle = "rgba(250, 244, 232, 0.85)";
+        ctx.textAlign = "center";
+        ctx.fillText(l.text, 0, 28);
+      }
+      ctx.restore();
+    }
+
+    function animate(time) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        s.phase += s.speed;
+        var a = Math.max(0.1, s.baseAlpha + Math.sin(s.phase) * 0.24);
+        ctx.fillStyle = "rgba(255, 248, 232, " + a + ")";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (var j = 0; j < fireflies.length; j++) {
+        var f = fireflies[j];
+        f.x += f.vx;
+        f.y += f.vy;
+        f.phase += f.speed;
+        if (f.x < -10) f.x = width + 10;
+        if (f.x > width + 10) f.x = -10;
+        if (f.y < -10) f.y = height + 10;
+        if (f.y > height + 10) f.y = -10;
+
+        var fa = 0.22 + (Math.sin(f.phase) + 1) * 0.25;
+        ctx.fillStyle = "rgba(247, 215, 148, " + (fa * 0.28) + ")";
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255, 235, 180, " + fa + ")";
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (var k = shootingStars.length - 1; k >= 0; k--) {
+        var st = shootingStars[k];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.alpha -= 0.028;
+        if (st.alpha <= 0) {
+          shootingStars.splice(k, 1);
+          continue;
+        }
+        ctx.strokeStyle = "rgba(255, 245, 220, " + st.alpha + ")";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x - st.vx * 4.5, st.y - st.vy * 4.5);
+        ctx.stroke();
+      }
+
+      for (var m = floatingLanterns.length - 1; m >= 0; m--) {
+        var l = floatingLanterns[m];
+        drawFloatingLantern(l, time);
+        if (l.alpha <= 0 || l.y < -50) floatingLanterns.splice(m, 1);
+      }
+
+      for (var n = particles.length - 1; n >= 0; n--) {
+        var p = particles[n];
+        p.vx *= 0.97;
+        p.vy *= 0.97;
+        p.vy += 0.045;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(n, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(animate);
+    }
+
+    try {
+      window.addEventListener("resize", function () { setupCanvas(false); });
+      setupCanvas(true);
+      requestAnimationFrame(animate);
+    } catch (e) {}
+
+
+    // --- 4. SKY TAP FIREWORKS & WISH FORM ---
+    var touchStartX = 0;
+    var touchStartY = 0;
+    document.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches[0]) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    document.addEventListener("click", function (e) {
+      if (!hasEntered || noteModal.classList.contains("open")) return;
+      if (e.target.closest && e.target.closest("button, input, form, .lantern-card, .wish-section, .final-note-card")) return;
+      if (touchStartX !== 0 && Math.abs(e.clientX - touchStartX) + Math.abs(e.clientY - touchStartY) > 30) return;
+      launchFirework(e.clientX, e.clientY);
+    });
+
+    document.getElementById("fireworkBtn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      launchFirework(width * (0.2 + Math.random() * 0.6), height * (0.16 + Math.random() * 0.28));
+    });
+
+    var wishForm = document.getElementById("wishForm");
+    var wishInput = document.getElementById("wishInput");
+    var wishFeedback = document.getElementById("wishFeedback");
+    var feedbackTimer = null;
+
+    wishForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = wishInput.value.trim();
+      var label = val || "Good days ahead ✨";
+      wishInput.value = "";
+      wishInput.blur();
+
+      releaseWishLantern(label);
+
+      wishFeedback.textContent = val
+        ? "Your lantern is drifting into 2027 ✨"
+        : "A quiet golden lantern has been released ✨";
+      wishFeedback.classList.add("show");
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(function () {
+        wishFeedback.classList.remove("show");
+      }, 3200);
+    });
+  </script>
+</body>
+</html>
